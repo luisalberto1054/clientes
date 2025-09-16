@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clientes - Generador de Factura</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; padding: 20px; }
+    .card { border: 1px solid #ddd; padding: 16px; border-radius: 8px; max-width: 900px; margin: 0 auto;}
+    label { display:block; margin-top:8px; }
+    input, textarea, select { width:100%; padding:8px; margin-top:4px; box-sizing: border-box; }
+    table { width:100%; border-collapse: collapse; margin-top:12px; }
+    th, td { border:1px solid #ccc; padding:8px; text-align:left; }
+    .right { text-align: right; }
+    .actions { margin-top:12px; display:flex; gap:8px; }
+    .btn { padding:8px 12px; cursor:pointer; border-radius:6px; border:1px solid #333; background:#f4f4f4; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Generador de Factura — Proyecto "clientes"</h2>
+    <form id="invoiceForm">
+      <label>Cliente:
+        <input id="clientName" placeholder="Nombre del cliente" required>
+      </label>
+      <label>Dirección:
+        <input id="clientAddress" placeholder="Dirección">
+      </label>
+      <label>Fecha:
+        <input id="invoiceDate" type="date" required>
+      </label>
+
+      <h3>Items</h3>
+      <table id="itemsTable">
+        <thead><tr><th>Descripción</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button id="addItem" type="button" class="btn">Añadir ítem</button>
+
+      <div class="actions">
+        <button id="generate" class="btn" type="button">Generar factura (vista)</button>
+        <button id="downloadPDF" class="btn" type="button">Descargar PDF</button>
+        <button id="downloadJSON" class="btn" type="button">Descargar JSON</button>
+      </div>
+    </form>
+
+    <div id="preview" style="margin-top:16px;"></div>
+  </div>
+
+  <script src="invoice.js"></script>
+  <!-- Using jsPDF from CDN for client-side PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
